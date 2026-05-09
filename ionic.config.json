@@ -1,0 +1,7 @@
+{
+  "name": "G111",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

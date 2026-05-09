@@ -1,0 +1,77 @@
+#container {
+  text-align: center;
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#container strong {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+#container p {
+  font-size: 16px;
+  line-height: 22px;
+
+  color: #8c8c8c;
+
+  margin: 0;
+}
+
+#container a {
+  text-decoration: none;
+}
+img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+ion-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ion-label h2 {
+  font-size: 16px;
+  font-weight: bold;
+  white-space: normal;   /* allows wrapping */
+}
+
+ion-item {
+  align-items: center;
+}
+.movie-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.movie-container img {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.movie-info {
+  flex: 2;
+}
+
+.movie-info h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.movie-info p {
+  font-size: 14px;
+  color: #444;
+}
+ion-icon {
+  font-size: 24px;
+  color: black;
+}

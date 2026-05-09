@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>G0047</ion-title>
+    <ion-buttons slot="end">
+      <!-- <ion-button>❤️</ion-button>--> 
+      <ion-button (click)="goToFav()">
+        <ion-icon slot="icon-only" name="heart" color="danger"></ion-icon>
+      </ion-button>
+      <!-- <ion-button (click)="goToFav()">TEST</ion-button> -->
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- <ion-icon name="home-outline"></ion-icon> -->
+
+
+
+<ion-content [fullscreen]="true">
+
+  <!-- <ion-item>
+    <ion-label>Search</ion-label>
+    <ion-input placeholder="  Movie Name"></ion-input>
+</ion-item>  -->
+  <!-- Search Input -->
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    placeholder="Enter movie name">
+  </ion-searchbar>
+  <h2 style="margin-left:10px;">Today's Trending Movies</h2> 
+  <ion-button (click)="search()">Search</ion-button>
+  <!--<ion-button routerLink="/search">Go to Search</ion-button>-->
+  
+  <!-- Results -->
+  <ion-list>
+
+    <ion-item *ngFor="let movie of results"
+              [routerLink]="['/moviedetail', movie.id]">
+
+      <ion-thumbnail slot="start">
+        <img *ngIf="movie.poster_path"
+             [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path">
+      </ion-thumbnail>
+
+
+      <ion-label>
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.release_date }}</p>
+        <p>ID: {{ movie.id }}</p>
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+  <!-- <h2 style="margin-left:10px;">Today's Trending Movies</h2>  -->
+  
+  <!-- Movie Card -->
+  <ion-card *ngFor="let movie of movies">
+
+    <div class="movie-container">
+
+      <!-- Image -->
+      <img 
+        *ngIf="movie.poster_path"
+        [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+      />
+
+      <!-- Text -->
+      <div class="movie-info">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.overview }}</p>
+      </div>
+
+    </div>
+
+  </ion-card> 
+
+
+</ion-content>
+
+
+

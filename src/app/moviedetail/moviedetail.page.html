@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- Home icon -->
+    <ion-buttons slot="start">
+      <!--<ion-button routerLink="/home">-->
+      <ion-button (click)="goHome()">
+        <!--<ion-icon name="home-outline"></ion-icon>-->
+        <ion-icon name="home-outline" style="font-size: 30px; color: red;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>{{ movie?.title }}</ion-title>
+
+    <!-- Favourites icon not working -->
+    <ion-buttons slot="end">
+      <ion-button (click)="goToFav()">
+        <ion-icon slot="icon-only" name="heart-outline" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<!-- Add To Favourites -->
+<ion-button size="small" fill="clear"
+            color="danger"
+            *ngIf="movie && !isFavourite(movie)"
+            (click)="addToFavourites()">
+  Add To Favourites
+</ion-button>
+
+<!-- Remove From Favourites -->
+<ion-button expand="full"
+            color="medium"
+            *ngIf="movie && isFavourite(movie)"
+            (click)="removeFromFavourites()">
+  Remove From Favourites
+</ion-button>
+
+<ion-content>
+<p>Poster Path: {{ movie?.poster_path }}</p>
+<!-- Movie Description -->
+<ion-card *ngIf="movie">
+
+  <!-- Safe image check -->
+  <img *ngIf="movie?.poster_path"
+       [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path">
+
+  <!-- fallback image -->
+  <img *ngIf="!movie.poster_path"
+       src="assets/no-image.png">
+
+  <ion-card-header>
+    <ion-card-title>{{ movie.title }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <p><strong>Description:</strong></p>
+    <p>{{ movie.overview || 'No description available' }}</p>
+
+    <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+
+    <p><strong>Rating:</strong> {{ movie.vote_average }}</p>
+  </ion-card-content>
+
+</ion-card>
+  <!-- Cast -->
+<ion-item *ngFor="let c of cast | slice:0:10"
+          (click)="openPerson(c.id)">
+
+  <ion-avatar slot="start">
+    <img *ngIf="c.profile_path; else noActorImg"
+         [src]="'https://image.tmdb.org/t/p/w200' + c.profile_path">
+  </ion-avatar>
+
+  <ng-template #noActorImg>
+    <ion-avatar slot="start">
+      <img src="https://via.placeholder.com/200x300?text=No+Image">
+    </ion-avatar>
+  </ng-template>
+
+  <ion-label>
+    <h2>{{ c.name }}</h2>
+    <p>{{ c.character }}</p>
+  </ion-label>
+
+</ion-item>
+
+  <!-- Crew -->
+  <ion-item *ngFor="let c of crew | slice:0:5"
+          button="true"
+          (click)="openPerson(c.id)">
+
+  <ion-avatar slot="start">
+    <img *ngIf="c.profile_path; else noCrewImg"
+         [src]="'https://image.tmdb.org/t/p/w200' + c.profile_path">
+  </ion-avatar>
+
+  <ng-template #noCrewImg>
+    <ion-avatar slot="start">
+      <img src="https://via.placeholder.com/200x300?text=No+Image">
+    </ion-avatar>
+  </ng-template>
+
+  <ion-label>
+    <h2>{{ c.name }}</h2>
+    <p>{{ c.character }}</p>
+  </ion-label>
+
+</ion-item>
+
+
+
+</ion-content>
